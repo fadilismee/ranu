@@ -2,7 +2,7 @@
 
 <img src="./docs/images/ranu-hero-banner.jpg" alt="Ranu — Ruang Tumbuh Hero Banner" width="100%" />
 
-# Ranu — Ruang Tumbuh (Open Sipil)
+# Ranu — Ruang Tumbuh
 
 **Belajar · Berteman · Aman Bersama**
 
@@ -10,7 +10,7 @@ Platform open-source untuk pelajar dan mahasiswa Indonesia: menggabungkan **apli
 
 [![Flutter](https://img.shields.io/badge/Mobile-Flutter-5B3BFF?style=flat-square&logo=flutter&logoColor=white)](./mobile/)
 [![Next.js](https://img.shields.io/badge/Dashboard-Next.js%2016-17181C?style=flat-square&logo=nextdotjs&logoColor=white)](./portal-web/)
-[![Rust Axum](https://img.shields.io/badge/API-Rust%20Axum-C8FF32?style=flat-square&logo=rust&logoColor=17181C)](./portal-rust/)
+[![Rust Axum](https://img.shields.io/badge/API-Rust%20Axum-C8FF4D?style=flat-square&logo=rust&logoColor=17181C)](./portal-rust/)
 [![Better Auth](https://img.shields.io/badge/Auth-Better%20Auth-5B3BFF?style=flat-square)](./portal-web/src/lib/auth.ts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-17181C?style=flat-square)](./LICENSE)
 
@@ -37,7 +37,7 @@ Platform open-source untuk pelajar dan mahasiswa Indonesia: menggabungkan **apli
   </tr>
 </table>
 
-### Web Dashboard (`portal-web/` — Next.js + Huddly UI)
+### Web Dashboard (`portal-web/` — Next.js)
 
 <table>
   <tr>
@@ -63,30 +63,11 @@ Platform open-source untuk pelajar dan mahasiswa Indonesia: menggabungkan **apli
 
 ---
 
-## Brand & Design Guideline
-
-<div align="center">
-  <img src="./docs/images/ranu-brand-guideline.jpg" alt="Ranu Brand Identity & Design Guideline" width="100%" />
-</div>
-
-| Token | Hex | Peran |
-| --- | --- | --- |
-| **Utama** | `#5B3BFF` | Edukasi & Kepercayaan |
-| **Aksen** | `#8A6BFF` | Kreatif & Kolaboratif |
-| **Pertumbuhan** | `#C8FF4D` | Energi & Progres |
-| **Latar** | `#FFF7E8` | Ramah & Hangat |
-| **Pendukung** | `#EDE6FF` | Tenang & Aman |
-
-- **Tipografi**: **Plus Jakarta Sans** (`Regular`, `Medium`, `SemiBold`, `Bold`)
-- **Logo Ranu (`8×8` Modular Grid)**: kombinasi inisial **R**, siluet **buku** (belajar), **perisai** (perlindungan/Ruang Aman), **bintang 4-arah** (potensi), dan **aksen kebersamaan** (`#C8FF4D`).
-
----
-
 ## Fitur Utama
 
 ### 1. Aplikasi Pelajar (`mobile/`)
 - **Belajar Adaptif & Bank Soal**: materi, Test Skill, persiapan UTS/UAS, dan Battle Royale sesuai jenjang (**SD, SMP, SMA, Kuliah**) serta jurusan.
-- **Peta Level & Mind Map AI**: progres belajar berlevel ala Duolingo serta generator mind map dari catatan atau dokumen.
+- **Peta Level & Mind Map AI**: progres belajar berlevel serta generator mind map dari catatan atau dokumen.
 - **Kelas, Seminar & Info Lomba**: akses kelas/seminar mahasiswa (gratis & berbayar) serta poster 3:4 lomba resmi.
 - **Teman & Komunitas**: penemuan teman sebaya berbasis jenjang dan komunitas belajar.
 - **Ruang Aman**: kanal pengaduan perundungan/kekerasan dengan mode tamu, persetujuan eskalasi *opt-in*, kode referensi `PA-SAFE-...`, dan tombol **Keluar Cepat**.
@@ -105,10 +86,10 @@ Platform open-source untuk pelajar dan mahasiswa Indonesia: menggabungkan **apli
 | [`mobile/`](./mobile/) | Flutter (Android, iOS, Web) | Aplikasi pelajar Ranu & preview web | `http://localhost:5174` |
 | [`portal-web/`](./portal-web/) | Next.js 16, Tailwind, Better Auth | Dashboard Admin, BEM & Tamu | `http://localhost:5176` |
 | [`portal-rust/`](./portal-rust/) | Rust Axum + SQLite + SSE | API CMS, program, donasi, Ruang Aman | `http://localhost:5175` |
-| [`web/`](./web/) | Vite, React, Node + Better Auth | API akun pelajar, OAuth mobile, AI, & arsip Open Sipil | `http://localhost:5173` |
+| [`web/`](./web/) | Vite, React, Node + Better Auth | API akun pelajar, OAuth mobile, & AI | `http://localhost:5173` |
 | [`server/`](./server/) | Node.js + PostgreSQL | API terpisah untuk deployment produksi | `PORT` (`25279`) |
 
-`web/` dan `portal-rust/` berbagi database lokal `web/data/opensipil.sqlite`, sedangkan `server/` memakai PostgreSQL melalui `DATABASE_URL`.
+`web/` dan `portal-rust/` berbagi database SQLite lokal di `web/data/`, sedangkan `server/` memakai PostgreSQL melalui `DATABASE_URL`.
 
 ---
 
@@ -125,7 +106,7 @@ cd ranu
 ```powershell
 cd web
 npm install
-# Salin/isi .env.local (BETTER_AUTH_SECRET, opsional GOOGLE/DISCORD/GITHUB_CLIENT_*)
+# Isi .env.local (BETTER_AUTH_SECRET, opsional GOOGLE/DISCORD/GITHUB_CLIENT_*)
 npm run dev
 ```
 
@@ -135,7 +116,7 @@ cd portal-rust
 $env:RANU_PORTAL_API_TOKEN = "<token-acak-min-32-karakter-sama-dengan-portal-web>"
 cargo run
 ```
-> Jika lokasi checkout bukan `D:\open-sipil`, setel `RANU_SQLITE_PATH` ke path absolut `web/data/opensipil.sqlite`.
+> Jika lokasi checkout berbeda, setel `RANU_SQLITE_PATH` ke path absolut database SQLite di `web/data/`.
 
 ### 3. Web Dashboard (`portal-web/` — Port `5176`)
 ```powershell
@@ -170,22 +151,13 @@ cd mobile ; flutter analyze ; flutter test
 
 ---
 
-## Peta Dokumentasi
+## Peta Dokumentasi Ranu
 
-### Ranu & Implementasi Saat Ini
 - [User Flow Ruang Tumbuh](./06-USER-FLOW-DAN-DESIGN-FLOW-RUANG-TUMBUH.md)
 - [Arsitektur Layanan & Endpoint](./docs/ARCHITECTURE.md)
 - [Panduan Aplikasi Mobile](./docs/MOBILE_APP.md) · [README Mobile](./mobile/README.md)
 - [Panduan Web Dashboard](./docs/WEB_DASHBOARD.md) · [OAuth Ranu](./docs/OAUTH-RANU.md) · [README Dashboard](./portal-web/README.md)
 - [README API Rust](./portal-rust/README.md) · [Rencana Perbaikan Ranu](./RENCANA-PERBAIKAN-RANU.md)
-
-### Rancangan Awal Open Sipil
-- [00. Ikhtisar dan Prinsip](./00-README-OVERVIEW.md)
-- [01. Pengaduan dan APBD](./01-FITUR-PENGADUAN-DAN-APBD.md)
-- [02. Perlindungan Anak dan Remaja](./02-PERLINDUNGAN-ANAK-DAN-REMAJA.md)
-- [03. Keamanan, AI, Whistleblower & Hukum](./03-KEAMANAN-AI-ANTIBUZZER-WHISTLEBLOWER-HUKUM.md)
-- [04. User Flow dan UI/UX](./04-USER-FLOW-DAN-UI-UX.md)
-- [05. Arsitektur Teknis dan Database](./05-ARSITEKTUR-TEKNIS-DAN-DATABASE.md)
 
 ---
 
