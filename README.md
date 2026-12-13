@@ -151,16 +151,6 @@ cd mobile ; flutter analyze ; flutter test
 
 ---
 
-## Peta Dokumentasi Ranu
-
-- [User Flow Ruang Tumbuh](./06-USER-FLOW-DAN-DESIGN-FLOW-RUANG-TUMBUH.md)
-- [Arsitektur Layanan & Endpoint](./docs/ARCHITECTURE.md)
-- [Panduan Aplikasi Mobile](./docs/MOBILE_APP.md) · [README Mobile](./mobile/README.md)
-- [Panduan Web Dashboard](./docs/WEB_DASHBOARD.md) · [OAuth Ranu](./docs/OAUTH-RANU.md) · [README Dashboard](./portal-web/README.md)
-- [README API Rust](./portal-rust/README.md) · [Rencana Perbaikan Ranu](./RENCANA-PERBAIKAN-RANU.md)
-
----
-
 ## Status & Catatan Keamanan
 
 Repositori ini masih dalam pengembangan aktif dan ditujukan sebagai proyek open-source. Sebelum digunakan pada data nyata/produksi:
