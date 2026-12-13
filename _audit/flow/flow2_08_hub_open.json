@@ -1,0 +1,34 @@
+[
+ {
+  "role": "alertdialog",
+  "label": "G Masuk Cepat dengan GoogleMasukkan email akun Google Anda untuk langs"
+ },
+ {
+  "role": "span",
+  "label": "G Masuk Cepat dengan Google"
+ },
+ {
+  "role": "span",
+  "label": "Masukkan email akun Google Anda untuk langsung masuk & menyimpan progr"
+ },
+ {
+  "role": "input",
+  "label": "Email Google"
+ },
+ {
+  "role": "input",
+  "label": "Nama Lengkap"
+ },
+ {
+  "role": "span",
+  "label": "Masukkan email Google yang valid."
+ },
+ {
+  "role": "button",
+  "label": "Batal"
+ },
+ {
+  "role": "button",
+  "label": "Lanjutkan"
+ }
+]

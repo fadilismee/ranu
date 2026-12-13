@@ -1,0 +1,322 @@
+﻿{
+  "dashboard": [
+    {
+      "page": "/dashboard/overview",
+      "status": 200,
+      "loadMs": 5031,
+      "errors": [],
+      "axe": [
+        {
+          "id": "aria-progressbar-name",
+          "impact": "serious",
+          "nodes": 8,
+          "help": "ARIA progressbar nodes must have an accessible name"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 2,
+          "help": "Buttons must have discernible text"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/programs",
+      "status": 200,
+      "loadMs": 2452,
+      "errors": [],
+      "axe": [
+        {
+          "id": "aria-progressbar-name",
+          "impact": "serious",
+          "nodes": 4,
+          "help": "ARIA progressbar nodes must have an accessible name"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 5,
+          "help": "Buttons must have discernible text"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 2,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/donations",
+      "status": 200,
+      "loadMs": 2901,
+      "errors": [],
+      "axe": [
+        {
+          "id": "aria-progressbar-name",
+          "impact": "serious",
+          "nodes": 3,
+          "help": "ARIA progressbar nodes must have an accessible name"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 7,
+          "help": "Buttons must have discernible text"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/competitions",
+      "status": 200,
+      "loadMs": 2522,
+      "errors": [],
+      "axe": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 6,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/advocacy",
+      "status": 200,
+      "loadMs": 2508,
+      "errors": [
+        "HTTP 500 http://localhost:5175/api/portal/child-reports",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ],
+      "axe": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/students",
+      "status": 200,
+      "loadMs": 2909,
+      "errors": [],
+      "axe": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/system-control",
+      "status": 200,
+      "loadMs": 2663,
+      "errors": [],
+      "axe": [
+        {
+          "id": "aria-toggle-field-name",
+          "impact": "serious",
+          "nodes": 10,
+          "help": "ARIA toggle fields must have an accessible name"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 1,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        },
+        {
+          "id": "label",
+          "impact": "critical",
+          "nodes": 2,
+          "help": "Form elements must have labels"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/billing",
+      "status": 200,
+      "loadMs": 3984,
+      "errors": [],
+      "axe": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/kanban",
+      "status": 200,
+      "loadMs": 4102,
+      "errors": [],
+      "axe": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Elements must only use supported ARIA attributes"
+        },
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 4,
+          "help": "Buttons must have discernible text"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 4,
+          "help": "Elements must meet minimum color contrast ratio thresholds"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/product",
+      "status": 200,
+      "loadMs": 7116,
+      "errors": [],
+      "axe": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/users",
+      "status": 200,
+      "loadMs": 7359,
+      "errors": [],
+      "axe": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/ai-chat",
+      "status": 200,
+      "loadMs": 5716,
+      "errors": [],
+      "axe": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        }
+      ]
+    },
+    {
+      "page": "/dashboard/workspaces",
+      "status": 200,
+      "loadMs": 3046,
+      "errors": [],
+      "axe": [
+        {
+          "id": "button-name",
+          "impact": "critical",
+          "nodes": 1,
+          "help": "Buttons must have discernible text"
+        }
+      ]
+    }
+  ],
+  "roleChecks": {
+    "/dashboard/overview": {
+      "status": 200,
+      "showsAdminBlock": false,
+      "showsDeleteButtons": 0,
+      "showsChronology": false,
+      "hasModeAdminToggle": true,
+      "errors": []
+    },
+    "/dashboard/programs": {
+      "status": 200,
+      "showsAdminBlock": false,
+      "showsDeleteButtons": 4,
+      "showsChronology": false,
+      "hasModeAdminToggle": false,
+      "errors": []
+    },
+    "/dashboard/advocacy": {
+      "status": 200,
+      "showsAdminBlock": false,
+      "showsDeleteButtons": 0,
+      "showsChronology": false,
+      "hasModeAdminToggle": false,
+      "errors": [
+        "HTTP 500 http://localhost:5175/api/portal/child-reports",
+        "console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+      ]
+    },
+    "/dashboard/students": {
+      "status": 200,
+      "showsAdminBlock": true,
+      "showsDeleteButtons": 0,
+      "showsChronology": false,
+      "hasModeAdminToggle": false,
+      "errors": []
+    },
+    "/dashboard/system-control": {
+      "status": 200,
+      "showsAdminBlock": true,
+      "showsDeleteButtons": 0,
+      "showsChronology": false,
+      "hasModeAdminToggle": false,
+      "errors": []
+    }
+  },
+  "app": {
+    "loadMs": 8143,
+    "totalTransferKB": 3269,
+    "publicFeedRequestsIn20s": 0,
+    "errors": [
+      "console: Shader compilation error",
+      "console: ------------------------",
+      "console:    1\tuniform float4 sk_RTAdjust;uniform float4 ulocalMatrix_S0;uniform float3x3 umatrix_S1_c0_c0_c1;in float2 inPosition;in half4 inColor;in float4 inCircleEdge",
+      "console:    2\tsk_Position = _tmp_0_inPosition.xy01;{",
+      "console:    3\tvTransformedCoords_6_S0 = float3x2(umatrix_S1_c0_c0_c1) * _tmp_1_inPosition.xy1;",
+      "console:    4\t}",
+      "console:    5\t}",
+      "console:    6\tuniform half4 ustart_S1_c0_c0_c0;uniform half4 uend_S1_c0_c0_c0;uniform float3x3 umatrix_S1_c0_c0_c1;uniform half4 uleftBorderColor_S1_c0_c0;uniform half4 "
+    ],
+    "failedRequests": []
+  }
+}

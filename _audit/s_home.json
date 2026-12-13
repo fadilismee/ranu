@@ -1,0 +1,10 @@
+[
+  {"action":"click","label":"Masuk Cepat dengan Google","name":"google_btn"},
+  {"action":"wait","value":1200,"name":"wait_dialog"},
+  {"action":"click","label":"Lanjut","name":"google_confirm"},
+  {"action":"wait","value":2500,"name":"wait_home"},
+  {"action":"click","label":"Buka menu fitur","name":"open_hub"},
+  {"action":"wait","value":1000,"name":"wait_hub"},
+  {"action":"click","label":"Kampus & Donasi","name":"open_kampus"},
+  {"action":"wait","value":1500,"name":"wait_kampus"}
+]

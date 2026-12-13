@@ -1,0 +1,307 @@
+﻿00:00 +0: loading D:/open-sipil/mobile/test/audit_test.dart
+00:00 +0: A11y guidelines (WCAG via flutter_test) Login: tap target >= 48dp (Android guideline)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: Tappable objects should be at least Size(48.0, 48.0)
+  Actual: <Instance of 'WidgetTester'>
+   Which: SemanticsNode#9(Rect.fromLTRB(25.0, 233.0, 208.0, 274.0), actions: [tap], label: "Masuk
+Akun", textDirection: ltr): expected tap target size of at least Size(48.0, 48.0), but found
+Size(183.0, 41.0)
+          See also: https://support.google.com/accessibility/android/answer/7101858?hl=en
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#8      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#9      main.<anonymous closure>.<anonymous closure> (file:///D:/open-sipil/mobile/test/audit_test.dart:51:7)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 7 frames from dart:async and package:stack_trace)
+
+The test description was:
+  Login: tap target >= 48dp (Android guideline)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -1: A11y guidelines (WCAG via flutter_test) Login: tap target >= 48dp (Android guideline) [E]
+  Test failed. See exception logs above.
+  The test description was: Login: tap target >= 48dp (Android guideline)
+  
+00:02 +0 -1: A11y guidelines (WCAG via flutter_test) Login: tappable elements have labels
+00:03 +1 -1: A11y guidelines (WCAG via flutter_test) Login: text contrast >= 4.5:1
+00:03 +2 -1: A11y guidelines (WCAG via flutter_test) Home: tap targets >= 48dp
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: Tappable objects should be at least Size(48.0, 48.0)
+  Actual: <Instance of 'WidgetTester'>
+   Which: SemanticsNode#7(Rect.fromLTRB(271.8, 2.0, 320.0, 23.0), actions: [tap], label: "SMP",
+textDirection: ltr): expected tap target size of at least Size(48.0, 48.0), but found Size(48.3,
+21.0)
+          See also: https://support.google.com/accessibility/android/answer/7101858?hl=en
+          SemanticsNode#8(Rect.fromLTRB(328.0, 16.5, 372.0, 60.5), actions: [tap]): expected tap
+target size of at least Size(48.0, 48.0), but found Size(44.0, 44.0)
+          See also: https://support.google.com/accessibility/android/answer/7101858?hl=en
+
+          SemanticsNode#11(Rect.fromLTRB(35.5, 176.5, 247.0, 208.5), actions: [tap], label: "Buka AI
+Vision", textDirection: ltr): expected tap target size of at least Size(48.0, 48.0), but found
+Size(211.5, 32.0)
+          See also: https://support.google.com/accessibility/android/answer/7101858?hl=en
+          SemanticsNode#12(Rect.fromLTRB(229.8, 285.0, 340.5, 325.0), actions: [tap], flags:
+[isButton], label: "Mulai Test Skill\nMulai", textDirection: ltr): expected tap target size of at
+least Size(48.0, 48.0), but found Size(110.8, 40.0)
+          See also: https://support.google.com/accessibility/android/answer/7101858?hl=en
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#8      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#9      main.<anonymous closure>.<anonymous closure> (file:///D:/open-sipil/mobile/test/audit_test.dart:74:7)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 7 frames from dart:async and package:stack_trace)
+
+The test description was:
+  Home: tap targets >= 48dp
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +2 -2: A11y guidelines (WCAG via flutter_test) Home: tap targets >= 48dp [E]
+  Test failed. See exception logs above.
+  The test description was: Home: tap targets >= 48dp
+  
+Warning: At least one test in this suite creates an HttpClient. When running a test suite that uses
+TestWidgetsFlutterBinding, all HTTP requests will return status code 400, and no network request
+will actually be made. Any test expecting a real network connection and status code will fail.
+To test code that needs an HttpClient, provide your own HttpClient implementation to the code under
+test, so that your test can consistently provide a testable response to the code under test.
+00:04 +2 -2: A11y guidelines (WCAG via flutter_test) Home: tappable elements have labels
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 5.5 pixels on the right.
+
+The relevant error-causing widget was:
+  Row Row:file:///D:/open-sipil/mobile/lib/screens/learn_home_screen.dart:442:46
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#2ed8d relayoutBoundary=up18 OVERFLOWING:
+  creator: Row ← Padding ← DecoratedBox ← Container ← Listener ← _GestureSemantics ←
+    RawGestureDetector ← GestureDetector ← Column ← Expanded ← Row ← Column-[<0>] ← ⋯
+  parentData: offset=Offset(14.0, 8.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=178.0, 0.0<=h<=Infinity)
+  size: Size(178.0, 16.0)
+  direction: horizontal
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: Tappable widgets should have a semantic label
+  Actual: <Instance of 'WidgetTester'>
+   Which: SemanticsNode#6(Rect.fromLTRB(18.0, 13.5, 68.0, 63.5), actions: [tap], flags: [isImage],
+textDirection: ltr): expected tappable node to have semantic label, but none was found.
+
+          SemanticsNode#8(Rect.fromLTRB(328.0, 16.5, 372.0, 60.5), actions: [tap]): expected
+tappable node to have semantic label, but none was found.
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#8      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#9      main.<anonymous closure>.<anonymous closure> (file:///D:/open-sipil/mobile/test/audit_test.dart:82:7)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 7 frames from dart:async and package:stack_trace)
+
+The test description was:
+  Home: tappable elements have labels
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (2) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +2 -3: A11y guidelines (WCAG via flutter_test) Home: tappable elements have labels [E]
+  Test failed. See exception logs above.
+  The test description was: Home: tappable elements have labels
+  
+00:05 +2 -3: A11y guidelines (WCAG via flutter_test) Home: no layout overflow at 1.5x text scale (low-vision users)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <0>
+  Actual: <1>
+1 RenderFlex overflow(s) at 1.5x text scale
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///D:/open-sipil/mobile/test/audit_test.dart:94:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/open-sipil/mobile/test/audit_test.dart line 94
+The test description was:
+  Home: no layout overflow at 1.5x text scale (low-vision users)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +2 -4: A11y guidelines (WCAG via flutter_test) Home: no layout overflow at 1.5x text scale (low-vision users) [E]
+  Test failed. See exception logs above.
+  The test description was: Home: no layout overflow at 1.5x text scale (low-vision users)
+  
+00:05 +2 -4: Child-safety & remote control requirements [AUDIT-EXPECTED-FAIL] Maintenance mode keeps Ruang Aman reachable
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: at least one matching candidate
+  Actual: _TextContainingWidgetFinder:<Found 0 widgets with text containing Ruang Aman: []>
+   Which: means none were found but some were expected
+Anak harus tetap bisa melapor saat maintenance
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///D:/open-sipil/mobile/test/audit_test.dart:103:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1953:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///D:/open-sipil/mobile/test/audit_test.dart line 103
+The test description was:
+  [AUDIT-EXPECTED-FAIL] Maintenance mode keeps Ruang Aman reachable
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +2 -5: Child-safety & remote control requirements [AUDIT-EXPECTED-FAIL] Maintenance mode keeps Ruang Aman reachable [E]
+  Test failed. See exception logs above.
+  The test description was: [AUDIT-EXPECTED-FAIL] Maintenance mode keeps Ruang Aman reachable
+  
+00:05 +2 -5: Child-safety & remote control requirements [AUDIT-EXPECTED-FAIL] Disabled studyTools flag hides Kalender shortcut on Home
+══╡ EXCEPTION CAUGHT BY RENDERING LIBRARY ╞═════════════════════════════════════════════════════════
+The following assertion was thrown during layout:
+A RenderFlex overflowed by 5.5 pixels on the right.
+
+The overflowing RenderFlex has an orientation of Axis.horizontal.
+The edge of the RenderFlex that is overflowing has been marked in the rendering with a yellow and
+black striped pattern. This is usually caused by the contents being too big for the RenderFlex.
+Consider applying a flex factor (e.g. using an Expanded widget) to force the children of the
+RenderFlex to fit within the available space instead of being sized to their natural size.
+This is considered an error condition because it indicates that there is content that cannot be
+seen. If the content is legitimately bigger than the available space, consider clipping it with a
+ClipRect widget before putting it in the flex, or using a scrollable container rather than a Flex,
+like a ListView.
+The specific RenderFlex in question is: RenderFlex#85c99 DISPOSED OVERFLOWING:
+  creator: MultiChildRenderObjectElement#4a6aa(DEFUNCT) ←
+    SingleChildRenderObjectElement#f8aad(DEFUNCT) ← SingleChildRenderObjectElement#a801d(DEFUNCT) ←
+    StatelessElement#c3b03(DEFUNCT) ← SingleChildRenderObjectElement#72ef6(DEFUNCT) ←
+    SingleChildRenderObjectElement#c751a(DEFUNCT) ← StatefulElement#da46f(DEFUNCT) ←
+    StatelessElement#bb010(DEFUNCT) ← MultiChildRenderObjectElement#6d2b0(DEFUNCT) ←
+    ParentDataElement<FlexParentData>#5e37a(DEFUNCT) ← MultiChildRenderObjectElement#ba103(DEFUNCT) ←
+    MultiChildRenderObjectElement#739ff(DEFUNCT) ← ⋯
+  parentData: offset=Offset(14.0, 8.0) (can use size)
+  constraints: BoxConstraints(0.0<=w<=178.0, 0.0<=h<=Infinity)
+  size: Size(178.0, 16.0)
+  direction: horizontal
+  mainAxisAlignment: start
+  mainAxisSize: min
+  crossAxisAlignment: center
+  textDirection: ltr
+  verticalDirection: down
+  spacing: 0.0
+◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤◢◤
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +2 -6: Child-safety & remote control requirements [AUDIT-EXPECTED-FAIL] Disabled studyTools flag hides Kalender shortcut on Home [E]
+  Test failed. See exception logs above.
+  The test description was: [AUDIT-EXPECTED-FAIL] Disabled studyTools flag hides Kalender shortcut on Home
+  
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.getProperties (package:flutter/src/foundation/diagnostics.dart:2943:68)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1270:63)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY WIDGET INSPECTOR ╞══════════════════════════════════════════════════════════
+The following assertion was thrown:
+Looking up a deactivated widget's ancestor is unsafe.
+At this point the state of the widget's element tree is no longer stable.
+To safely refer to a widget's ancestor in its dispose() method, save a reference to the ancestor by
+calling dependOnInheritedWidgetOfExactType() in the widget's didChangeDependencies() method.
+
+When the exception was thrown, this was the stack:
+#0      Element._debugCheckStateIsActiveForAncestorLookup.<anonymous closure> (package:flutter/src/widgets/framework.dart:5062:9)
+#1      Element._debugCheckStateIsActiveForAncestorLookup (package:flutter/src/widgets/framework.dart:5076:6)
+#2      Element.visitAncestorElements (package:flutter/src/widgets/framework.dart:5187:12)
+#3      _describeRelevantUserCode (package:flutter/src/widgets/widget_inspector.dart:4342:13)
+#4      _parseDiagnosticsNode (package:flutter/src/widgets/widget_inspector.dart:4261:12)
+#5      debugTransformDebugCreator (package:flutter/src/widgets/widget_inspector.dart:4240:21)
+#6      _FlutterErrorDetailsNode.builder (package:flutter/src/foundation/assertions.dart:1300:31)
+#7      DiagnosticableNode.emptyBodyDescription (package:flutter/src/foundation/diagnostics.dart:2939:45)
+#8      TextTreeRenderer._debugRender (package:flutter/src/foundation/diagnostics.dart:1307:14)
+#9      TextTreeRenderer.render (package:flutter/src/foundation/diagnostics.dart:1137:14)
+#10     FlutterError.dumpErrorToConsole (package:flutter/src/foundation/assertions.dart:1030:13)
+#11     _defaultTestExceptionReporter (package:flutter_test/src/test_exception_reporter.dart:29:16)
+#12     TestWidgetsFlutterBinding._createTestCompletionHandler.<anonymous closure> (package:flutter_test/src/binding.dart:1714:28)
+<asynchronous suspension>
+(elided 8 frames from dart:async and package:stack_trace)
+
+This exception was caught while trying to describe the user-relevant code of another error.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +2 -6: Some tests failed.
+
+Failing tests:
+  D:/open-sipil/mobile/test/audit_test.dart: A11y guidelines (WCAG via flutter_test) Home: no layout overflow at 1.5x text scale (low-vision users)
+  D:/open-sipil/mobile/test/audit_test.dart: A11y guidelines (WCAG via flutter_test) Home: tap targets >= 48dp
+  D:/open-sipil/mobile/test/audit_test.dart: A11y guidelines (WCAG via flutter_test) Home: tappable elements have labels
+  D:/open-sipil/mobile/test/audit_test.dart: A11y guidelines (WCAG via flutter_test) Login: tap target >= 48dp (Android guideline)
+  ... and 2 more

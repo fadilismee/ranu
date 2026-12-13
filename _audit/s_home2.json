@@ -1,0 +1,12 @@
+[
+  {"action":"click","label":"Masuk Cepat dengan Google","name":"google_btn"},
+  {"action":"wait","value":800,"name":"wait_dialog"},
+  {"action":"fill","index":2,"value":"audit.ranu@gmail.com","name":"fill_email"},
+  {"action":"fill","index":3,"value":"Audit Pelajar","name":"fill_name"},
+  {"action":"click","label":"Lanjutkan","name":"google_confirm"},
+  {"action":"wait","value":2500,"name":"after_login"},
+  {"action":"click","label":"Buka menu fitur","name":"open_hub"},
+  {"action":"wait","value":900,"name":"hub_open"},
+  {"action":"click","label":"Kampus & Donasi","name":"kampus_donasi"},
+  {"action":"wait","value":1500,"name":"kampus_view"}
+]

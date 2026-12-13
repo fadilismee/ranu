@@ -1,0 +1,8 @@
+[
+  {"action":"click","label":"Masuk Cepat dengan Google","name":"google_btn"},
+  {"action":"wait","value":700,"name":"wait_dialog"},
+  {"action":"type_at","label":"Email Google","value":"audit.ranu@gmail.com","name":"type_email"},
+  {"action":"type_at","label":"Nama Lengkap","value":"Audit Pelajar","name":"type_name"},
+  {"action":"click","label":"Lanjutkan","name":"google_confirm"},
+  {"action":"wait","value":2500,"name":"after_login"}
+]

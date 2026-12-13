@@ -1,0 +1,14 @@
+{
+  "name": "ruang-tumbuh-api",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "pdf-parse": "^1.1.1",
+    "pg": "^8.13.1"
+  }
+}

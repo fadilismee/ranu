@@ -16,6 +16,11 @@ export function hashSecretCode(code: string): string {
   return crypto.createHash('sha256').update(code.trim().toUpperCase()).digest('hex');
 }
 
+export function hashPassword(password: string): string {
+  const salt = 'ruang-tumbuh-2026-salt';
+  return crypto.createHash('sha256').update(`${salt}:${password}`).digest('hex');
+}
+
 export function initDb() {
   db.exec(`
     CREATE TABLE IF NOT EXISTS reports (
@@ -94,11 +99,276 @@ export function initDb() {
       iteration INTEGER NOT NULL DEFAULT 1,
       created_at TEXT NOT NULL
     );
+
+    CREATE TABLE IF NOT EXISTS youth_profile (
+      id TEXT PRIMARY KEY,
+      display_name TEXT NOT NULL,
+      grade_level TEXT NOT NULL,
+      xp INTEGER NOT NULL DEFAULT 240,
+      streak_days INTEGER NOT NULL DEFAULT 5,
+      english_words_mastered INTEGER NOT NULL DEFAULT 32,
+      completed_lessons_json TEXT NOT NULL,
+      bookmarked_comp_ids_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS youth_competitions (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      organizer TEXT NOT NULL,
+      category TEXT NOT NULL,
+      level TEXT NOT NULL,
+      deadline_label TEXT NOT NULL,
+      prize_summary TEXT NOT NULL,
+      is_free INTEGER NOT NULL DEFAULT 1,
+      description TEXT NOT NULL,
+      url TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS youth_users (
+      id TEXT PRIMARY KEY,
+      username TEXT UNIQUE NOT NULL,
+      password_hash TEXT NOT NULL,
+      display_name TEXT NOT NULL,
+      role TEXT NOT NULL DEFAULT 'pelajar',
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS youth_sessions (
+      token TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      is_guest INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS youth_friends (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL,
+      friend_user_id TEXT NOT NULL,
+      friend_username TEXT NOT NULL,
+      friend_name TEXT NOT NULL,
+      friend_level TEXT NOT NULL,
+      friend_city TEXT NOT NULL,
+      streak_days INTEGER NOT NULL DEFAULT 3,
+      status TEXT NOT NULL DEFAULT 'accepted',
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS youth_snaps (
+      id TEXT PRIMARY KEY,
+      sender_id TEXT NOT NULL,
+      receiver_id TEXT NOT NULL,
+      sender_name TEXT NOT NULL,
+      snap_type TEXT NOT NULL DEFAULT 'chat',
+      message_text TEXT NOT NULL,
+      badge_label TEXT NOT NULL DEFAULT '',
+      is_read INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS youth_beacons (
+      user_id TEXT PRIMARY KEY,
+      display_name TEXT NOT NULL,
+      education_level TEXT NOT NULL,
+      city TEXT NOT NULL,
+      area_label TEXT NOT NULL,
+      distance_km REAL NOT NULL DEFAULT 0.6,
+      status_text TEXT NOT NULL,
+      is_active INTEGER NOT NULL DEFAULT 1,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS youth_communities (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      topic TEXT NOT NULL,
+      level_tag TEXT NOT NULL,
+      city TEXT NOT NULL,
+      member_count INTEGER NOT NULL DEFAULT 1,
+      schedule_label TEXT NOT NULL,
+      description TEXT NOT NULL,
+      created_by TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS youth_community_members (
+      community_id TEXT NOT NULL,
+      user_id TEXT NOT NULL,
+      joined_at TEXT NOT NULL,
+      PRIMARY KEY (community_id, user_id)
+    );
   `);
 
   const countRow = db.prepare('SELECT COUNT(*) as cnt FROM reports').get() as { cnt: number };
   if (countRow.cnt === 0) {
     seedInitialData();
+  }
+
+  const youthRow = db.prepare('SELECT COUNT(*) as cnt FROM youth_profile').get() as { cnt: number };
+  if (youthRow.cnt === 0) {
+    seedYouthData();
+  }
+
+  // Safe schema extensions for Personalization (SD/SMP/SMA/Kuliah), Coins, & BEM Kampus Coordination
+  const safeAlter = (sql: string) => {
+    try {
+      db.exec(sql);
+    } catch {
+      // column already exists
+    }
+  };
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN education_level TEXT NOT NULL DEFAULT 'SMP'");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN major_track TEXT NOT NULL DEFAULT 'Umum'");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN city TEXT NOT NULL DEFAULT 'Kota Bandung'");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN nearest_bem TEXT NOT NULL DEFAULT 'BEM KM ITB / Unpad (Bandung)'");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN coins INTEGER NOT NULL DEFAULT 120");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN notify_courses_json TEXT NOT NULL DEFAULT '[]'");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN notif_study INTEGER NOT NULL DEFAULT 1");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN notif_lomba INTEGER NOT NULL DEFAULT 1");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN low_data_mode INTEGER NOT NULL DEFAULT 0");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN safe_quick_hide INTEGER NOT NULL DEFAULT 1");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN bio_text TEXT NOT NULL DEFAULT 'Semangat kejar target OSN dan latihan Bahasa Inggris tiap hari.'");
+  safeAlter("ALTER TABLE youth_profile ADD COLUMN map_level INTEGER NOT NULL DEFAULT 1");
+
+  safeAlter("ALTER TABLE child_reports_private ADD COLUMN nearest_bem TEXT NOT NULL DEFAULT 'BEM Kampus Mitra Terdekat'");
+  safeAlter("ALTER TABLE child_reports_private ADD COLUMN escalate_police INTEGER NOT NULL DEFAULT 0");
+
+  safeAlter("ALTER TABLE youth_competitions ADD COLUMN timeline_text TEXT NOT NULL DEFAULT 'Pendaftaran → Seleksi Wilayah → Final Nasional'");
+  safeAlter("ALTER TABLE youth_competitions ADD COLUMN requirements_text TEXT NOT NULL DEFAULT 'Pelajar/Mahasiswa aktif, kartu pelajar/KTM, bebas biaya pendaftaran.'");
+  safeAlter("ALTER TABLE youth_competitions ADD COLUMN prep_tips_text TEXT NOT NULL DEFAULT 'Gunakan fitur Test Skill & Persiapan Ujian di Ruang Tumbuh minimal 15 menit/hari.'");
+
+  // Ensure a Kuliah-level competition exists too
+  const pkmExists = db.prepare("SELECT id FROM youth_competitions WHERE id = 'comp-gemastik-2026'").get();
+  if (!pkmExists) {
+    db.prepare(`
+      INSERT INTO youth_competitions (
+        id, title, organizer, category, level, deadline_label, prize_summary, is_free, description, url,
+        timeline_text, requirements_text, prep_tips_text
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
+      'comp-gemastik-2026',
+      'GEMASTIK & PKM Riset Mahasiswa Nasional',
+      'Belmawa Kemendiktisaintek RI',
+      'Coding & Digital',
+      'Kuliah',
+      'Pendaftaran Juli 2026',
+      'Pendanaan Riset & Medali Nasional',
+      1,
+      'Pagelaran Mahasiswa Nasional bidang TIK, Keamanan Siber, Desain UX, dan Program Kreativitas Mahasiswa.',
+      'https://pusatprestasinasional.kemdikbud.go.id/',
+      'Mei: Bentuk Tim → Juli: Submit Proposal → Sep: Penyisihan → Okt: Final Nasional',
+      'Mahasiswa aktif D3/D4/S1 perguruan tinggi di Indonesia, tim 3–5 orang.',
+      'Asah logika pemrograman, studi kasus sosial, dan Bahasa Inggris akademik di menu Test Skill.'
+    );
+  }
+
+  // Seed demo student account for iOS / Android QA testing
+  const demoUser = db.prepare("SELECT id FROM youth_users WHERE username = 'nadia.smp'").get();
+  if (!demoUser) {
+    db.prepare(`
+      INSERT INTO youth_users (id, username, password_hash, display_name, role, created_at)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `).run(
+      'default-student',
+      'nadia.smp',
+      hashPassword('belajar123'),
+      'Nadia',
+      'pelajar',
+      new Date().toISOString()
+    );
+  }
+  db.prepare("UPDATE youth_profile SET display_name = 'Nadia' WHERE id = 'default-student' AND display_name = 'Pelajar'").run();
+
+  // Seed peer students & initial Snap Chat friends
+  const peerSeeds = [
+    { id: 'peer-raka', username: 'raka.bandung', name: 'Raka Pratama', level: 'SMP • Umum', city: 'Kota Bandung', streak: 9 },
+    { id: 'peer-aisyah', username: 'aisyah.ipa', name: 'Siti Aisyah', level: 'SMA • IPA (Sains)', city: 'DI Yogyakarta', streak: 14 },
+    { id: 'peer-dimas', username: 'dimas.its', name: 'Dimas Aditya', level: 'Kuliah • Informatika & AI', city: 'Kota Surabaya', streak: 7 },
+    { id: 'peer-farah', username: 'farah.ui', name: 'Farah Nabila', level: 'SMA • Bahasa & Sastra', city: 'Jakarta / Depok', streak: 11 },
+  ];
+  const nowIso = new Date().toISOString();
+  for (const p of peerSeeds) {
+    const exists = db.prepare('SELECT id FROM youth_users WHERE id = ?').get(p.id);
+    if (!exists) {
+      db.prepare(`
+        INSERT INTO youth_users (id, username, password_hash, display_name, role, created_at)
+        VALUES (?, ?, ?, ?, 'pelajar', ?)
+      `).run(p.id, p.username, hashPassword('belajar123'), p.name, nowIso);
+      db.prepare(`
+        INSERT INTO youth_profile (
+          id, display_name, grade_level, education_level, major_track, city, nearest_bem,
+          xp, coins, streak_days, english_words_mastered,
+          completed_lessons_json, bookmarked_comp_ids_json, notify_courses_json, updated_at
+        ) VALUES (?, ?, ?, ?, 'Umum', ?, 'BEM Kampus Mitra', 310, 140, ?, 48, '[]', '[]', '[]', ?)
+      `).run(p.id, p.name, p.level, p.level.split(' ')[0], p.city, p.streak, nowIso);
+    }
+  }
+
+  const friendCount = db.prepare("SELECT COUNT(*) as cnt FROM youth_friends WHERE user_id = 'default-student'").get() as { cnt: number };
+  if (friendCount.cnt === 0) {
+    for (const p of peerSeeds.slice(0, 3)) {
+      db.prepare(`
+        INSERT INTO youth_friends (id, user_id, friend_user_id, friend_username, friend_name, friend_level, friend_city, streak_days, status, created_at)
+        VALUES (?, 'default-student', ?, ?, ?, ?, ?, ?, 'accepted', ?)
+      `).run(`fr-${p.id}`, p.id, p.username, p.name, p.level, p.city, p.streak, nowIso);
+    }
+    db.prepare(`
+      INSERT INTO youth_snaps (id, sender_id, receiver_id, sender_name, snap_type, message_text, badge_label, is_read, created_at)
+      VALUES (?, ?, 'default-student', ?, ?, ?, ?, 0, ?)
+    `).run(
+      'snap-seed-1',
+      'peer-raka',
+      'Raka Pratama',
+      'study_snap',
+      'Aku baru selesai Test Skill English SMP! Ayo kejar skor 90 bareng.',
+      'Study Snap · +25 XP',
+      new Date(Date.now() - 18 * 60_000).toISOString()
+    );
+    db.prepare(`
+      INSERT INTO youth_snaps (id, sender_id, receiver_id, sender_name, snap_type, message_text, badge_label, is_read, created_at)
+      VALUES (?, ?, 'default-student', ?, ?, ?, ?, 0, ?)
+    `).run(
+      'snap-seed-2',
+      'peer-aisyah',
+      'Siti Aisyah',
+      'duel_invite',
+      'Gas ikut Battle Royale sore ini? Sekalian bahas soal UTS!',
+      'Tantangan Arena',
+      new Date(Date.now() - 7 * 60_000).toISOString()
+    );
+  }
+
+  // Seed Nearby "Cari Teman Belajar" Beacons & Study Communities
+  const beaconCnt = db.prepare('SELECT COUNT(*) as cnt FROM youth_beacons').get() as { cnt: number };
+  if (beaconCnt.cnt === 0) {
+    const beacons = [
+      ['peer-raka', 'Raka Pratama', 'SMP · Umum', 'Kota Bandung', 'Perpustakaan Daerah Bandung', 0.4, 'Lagi latihan Matematika & English, butuh teman bahas soal!', 1],
+      ['peer-farah', 'Farah Nabila', 'SMA · Bahasa & Sastra', 'Jakarta / Depok', 'Taman Bacaan Menteng', 1.1, 'Sedang persiapan debat Bahasa Inggris, yuk gabung!', 1],
+      ['peer-aisyah', 'Siti Aisyah', 'SMA · IPA (Sains)', 'DI Yogyakarta', 'Kafe Belajar UGM', 1.7, 'Ngerjain latihan soal Fisika UTS, ayo belajar bareng.', 1],
+      ['peer-dimas', 'Dimas Aditya', 'Kuliah · Informatika & AI', 'Kota Surabaya', 'Coworking Kampus ITS', 2.3, 'Review materi algoritma & struktur data buat kuis.', 1],
+    ];
+    for (const b of beacons) {
+      db.prepare(`
+        INSERT INTO youth_beacons (user_id, display_name, education_level, city, area_label, distance_km, status_text, is_active, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(b[0], b[1], b[2], b[3], b[4], b[5], b[6], b[7], nowIso);
+    }
+  }
+
+  const commCnt = db.prepare('SELECT COUNT(*) as cnt FROM youth_communities').get() as { cnt: number };
+  if (commCnt.cnt === 0) {
+    const comms = [
+      ['comm-utbk', 'Pejuang UTBK & Olimpiade Sains', 'Sains & Matematika', 'SMA / SMP', 'Nasional', 128, 'Rabu & Sabtu 16:00', 'Bahas soal HOTS, tryout bareng, dan saling koreksi jawaban.', 'peer-aisyah'],
+      ['comm-english', 'English Speaking Club Nusantara', 'Bahasa Inggris', 'Semua Jenjang', 'Nasional', 94, 'Setiap Hari 19:00', 'Latihan speaking, vocabulary harian, dan koreksi grammar santai.', 'peer-farah'],
+      ['comm-bandung', 'Komunitas Belajar Bandung Raya', 'Belajar Bersama', 'SMP / SMA', 'Kota Bandung', 47, 'Sabtu 10:00 (Offline/Online)', 'Cari teman belajar tatap muka di perpustakaan atau ruang publik aman.', 'peer-raka'],
+      ['comm-coding', 'Informatika & AI Study Group', 'Coding & AI', 'SMA / Kuliah', 'Kota Surabaya', 63, 'Jumat 19:30', 'Diskusi logika pemrograman, Python, dan persiapan GEMASTIK.', 'peer-dimas'],
+    ];
+    for (const c of comms) {
+      db.prepare(`
+        INSERT INTO youth_communities (id, name, topic, level_tag, city, member_count, schedule_label, description, created_by, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `).run(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], nowIso);
+    }
   }
 }
 
@@ -338,5 +608,96 @@ function seedInitialData() {
     'Sistem menemukan data pribadi sensitif (PII). Pelapor diminta menyensor bagian NIK/HP pribadi agar aman dari risiko hukum UU PDP/ITE.',
     1,
     isoAgo(45)
+  );
+}
+
+function seedYouthData() {
+  const nowIso = new Date().toISOString();
+  db.prepare(`
+    INSERT INTO youth_profile (
+      id, display_name, grade_level, xp, streak_days, english_words_mastered,
+      completed_lessons_json, bookmarked_comp_ids_json, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    'default-student',
+    'Pelajar Nusantara',
+    'SMP / Sederajat',
+    280,
+    6,
+    36,
+    JSON.stringify(['eng-greetings']),
+    JSON.stringify(['comp-osn-2026']),
+    nowIso
+  );
+
+  const insertComp = db.prepare(`
+    INSERT INTO youth_competitions (
+      id, title, organizer, category, level, deadline_label, prize_summary, is_free, description, url
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  insertComp.run(
+    'comp-osn-2026',
+    'Olimpiade Sains Nasional (OSN) — Matematika, IPA & IPS',
+    'Puspresnas Kemendikdasmen RI',
+    'Sains & Logika',
+    'SD / SMP / SMA',
+    'Pendaftaran s.d. Maret 2026',
+    'Medali Resmi & Beasiswa Prestasi',
+    1,
+    'Ajang talenta sains resmi tingkat kabupaten, provinsi, hingga nasional. Gratis tanpa dipungut biaya melalui sekolah.',
+    'https://pusatprestasinasional.kemdikbud.go.id/'
+  );
+
+  insertComp.run(
+    'comp-nsdc-2026',
+    'National Schools Debating Championship (NSDC) & Story Telling',
+    'Puspresnas & Komunitas Debat Pelajar',
+    'Bahasa Inggris',
+    'SMP / SMA',
+    'Seleksi Daerah April 2026',
+    'Sertifikat Nasional & Delegasi WSDC',
+    1,
+    'Kompetisi debat & pidato Bahasa Inggris tingkat pelajar untuk melatih critical thinking dan public speaking.',
+    'https://pusatprestasinasional.kemdikbud.go.id/'
+  );
+
+  insertComp.run(
+    'comp-opsi-2026',
+    'Olimpiade Penelitian Siswa Indonesia (OPSI)',
+    'Kemendikdasmen RI',
+    'Riset & Teknologi',
+    'SMP / SMA',
+    'Unggah Proposal Mei 2026',
+    'Dana Pembinaan Riset & Piagam Nasional',
+    1,
+    'Lomba karya ilmiah remaja di bidang IPA, teknologi terapan, serta ilmu sosial & kemanusiaan.',
+    'https://pusatprestasinasional.kemdikbud.go.id/'
+  );
+
+  insertComp.run(
+    'comp-fls2n-2026',
+    'Festival & Lomba Seni Siswa Nasional (FLS2N) Poster & Sastra',
+    'Puspresnas RI',
+    'Seni & Literasi',
+    'SD / SMP / SMA',
+    'Seleksi Kota Mei 2026',
+    'Piala, Sertifikat & Beasiswa Seni',
+    1,
+    'Cabang desain poster digital, cipta cerpen, puisi, dan kreativitas musik tradisional/modern pelajar.',
+    'https://pusatprestasinasional.kemdikbud.go.id/'
+  );
+
+  insertComp.run(
+    'comp-hack-2026',
+    'Garuda Youth Coding & Digital Safety Challenge',
+    'Komunitas Edukasi Digital Sipil',
+    'Coding & Digital',
+    'SMP / SMA',
+    'Buka s.d. 30 Juni 2026',
+    'Laptop Belajar & Kelas Mentoring Gratis',
+    1,
+    'Tantangan membuat prototipe aplikasi/web sederhana yang membantu pelajar belajar aman dan anti-hoaks.',
+    'https://digitalent.komdigi.go.id/'
   );
 }

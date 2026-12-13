@@ -1,0 +1,4 @@
+[
+  {"action":"click","label":"Daftar Baru","name":"tab_daftar"},
+  {"action":"scroll","value":500,"name":"scroll_form"}
+]

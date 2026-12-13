@@ -16,6 +16,20 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 subprojects {
+    if (project.name != "app") {
+        afterEvaluate {
+            if (plugins.hasPlugin("com.android.library")) {
+                extensions.findByName("android")?.let { ext ->
+                    val method = ext.javaClass.methods.firstOrNull {
+                        it.name == "setCompileSdkVersion" && it.parameterTypes.firstOrNull() == Int::class.javaPrimitiveType
+                    }
+                    method?.invoke(ext, 36)
+                }
+            }
+        }
+    }
+}
+subprojects {
     project.evaluationDependsOn(":app")
 }
 

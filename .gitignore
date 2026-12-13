@@ -1,6 +1,32 @@
+# Dependencies & Build Outputs
 node_modules/
 dist/
+.next/
 .dart_tool/
 build/
+target/
+portal-rust/target/
+mobile/build/
+mobile/.dart_tool/
+portal-web/.next/
+portal-web/out/
+
+# Environment & Secrets (NEVER commit)
+.env
+.env.local
+.env.*.local
+**/nutaraline-api-key.txt
+
+# Local Databases & Runtime Logs
+*.sqlite
 *.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+/web/data/
+/portal-web/data/
+*.log
+hs_err_pid*.log
+
+# OS / Editor
 .DS_Store
+Thumbs.db
