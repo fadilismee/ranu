@@ -29,7 +29,7 @@ class SLColors {
   static const Color border = Color(0xFFE6DFF7);
 }
 
-/// Official RANU Logo Mark (Rounded R + Book/Shield curve + Sparkle)
+/// Official RANU Logo Mark (8x8 Grid R + Sweeping Arch + 4-Point Sparkle + Lime Leg)
 class RanuLogoMark extends StatelessWidget {
   final double size;
   const RanuLogoMark({super.key, this.size = 34});
@@ -39,47 +39,99 @@ class RanuLogoMark extends StatelessWidget {
     return Container(
       width: size,
       height: size,
+      padding: EdgeInsets.all(size * 0.08),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF5B3BFF), Color(0xFF8A6BFF)],
-        ),
-        borderRadius: BorderRadius.circular(size * 0.28),
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned(
-            bottom: size * 0.14,
-            right: size * 0.16,
-            child: Container(
-              width: size * 0.28,
-              height: size * 0.18,
-              decoration: BoxDecoration(
-                color: SLColors.lime,
-                borderRadius: BorderRadius.circular(size * 0.08),
-              ),
-            ),
-          ),
-          Text(
-            'R',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: size * 0.56,
-              fontWeight: FontWeight.w900,
-              height: 1.0,
-            ),
-          ),
-          Positioned(
-            top: size * 0.16,
-            right: size * 0.18,
-            child: Icon(Icons.auto_awesome, color: Colors.white, size: size * 0.24),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(size * 0.26),
+        border: Border.all(color: const Color(0xFFEDE6FF)),
+        boxShadow: [
+          BoxShadow(
+            color: SLColors.primary.withValues(alpha: 0.12),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
+      child: CustomPaint(
+        painter: _RanuLogoPainter(),
+      ),
     );
   }
+}
+
+class _RanuLogoPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final s = size.width / 64.0;
+    canvas.save();
+    canvas.scale(s, s);
+
+    // Top R bowl (#5B3BFF)
+    final purplePaint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFF6F52FF), Color(0xFF5B3BFF)],
+      ).createShader(const Rect.fromLTWH(8, 4, 48, 38));
+    final topBowl = Path()
+      ..moveTo(8, 10)
+      ..cubicTo(8, 6.5, 10.5, 4, 14, 4)
+      ..lineTo(34, 4)
+      ..cubicTo(48, 4, 56, 12, 56, 23)
+      ..cubicTo(56, 32, 50, 38, 41, 40)
+      ..cubicTo(30, 34, 18, 35, 8, 42)
+      ..close();
+    canvas.drawPath(topBowl, purplePaint);
+
+    // Bottom-right lime leg (#C8FF4D)
+    final limePaint = Paint()..color = const Color(0xFFC8FF4D);
+    final limeLeg = Path()
+      ..moveTo(33, 38)
+      ..lineTo(46, 37)
+      ..lineTo(57, 54)
+      ..cubicTo(58.5, 56.5, 56.5, 60, 53, 60)
+      ..lineTo(41, 60)
+      ..cubicTo(38.5, 60, 36.5, 58.5, 35.5, 56.5)
+      ..lineTo(26, 42)
+      ..close();
+    canvas.drawPath(limeLeg, limePaint);
+
+    // Sweeping lavender arch ribbon (#8A6BFF -> #C2B2FF)
+    final lavenderPaint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.bottomLeft,
+        end: Alignment.topRight,
+        colors: [Color(0xFF8A6BFF), Color(0xFFC2B2FF)],
+      ).createShader(const Rect.fromLTWH(8, 29, 39, 31));
+    final arch = Path()
+      ..moveTo(8, 42)
+      ..cubicTo(17, 30, 34, 29, 47, 38)
+      ..cubicTo(35, 39, 27, 45, 24, 55)
+      ..cubicTo(23, 58, 20.5, 60, 17.5, 60)
+      ..lineTo(13, 60)
+      ..cubicTo(10, 60, 8, 57.5, 8, 54.5)
+      ..close();
+    canvas.drawPath(arch, lavenderPaint);
+
+    // White 4-point sparkle star inside upper R
+    final starPaint = Paint()..color = Colors.white;
+    final star = Path()
+      ..moveTo(40, 12)
+      ..lineTo(42, 18)
+      ..lineTo(48, 20)
+      ..lineTo(42, 22)
+      ..lineTo(40, 28)
+      ..lineTo(38, 22)
+      ..lineTo(32, 20)
+      ..lineTo(38, 18)
+      ..close();
+    canvas.drawPath(star, starPaint);
+
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// Unified soft input decoration across all forms (zero harsh black borders)

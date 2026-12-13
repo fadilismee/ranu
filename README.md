@@ -63,6 +63,25 @@ Platform open-source untuk pelajar dan mahasiswa Indonesia: menggabungkan **apli
 
 ---
 
+## Brand & Design Guideline
+
+<div align="center">
+  <img src="./docs/images/ranu-brand-guideline.jpg" alt="Ranu Brand Identity & Design Guideline" width="100%" />
+</div>
+
+| Token | Hex | Peran |
+| --- | --- | --- |
+| **Utama** | `#5B3BFF` | Edukasi & Kepercayaan |
+| **Aksen** | `#8A6BFF` | Kreatif & Kolaboratif |
+| **Pertumbuhan** | `#C8FF4D` | Energi & Progres |
+| **Latar** | `#FFF7E8` | Ramah & Hangat |
+| **Pendukung** | `#EDE6FF` | Tenang & Aman |
+
+- **Tipografi**: **Plus Jakarta Sans** (`Regular`, `Medium`, `SemiBold`, `Bold`)
+- **Logo Ranu (`8×8` Modular Grid)**: kombinasi inisial **R**, siluet **buku** (belajar), **perisai** (perlindungan/Ruang Aman), **bintang 4-arah** (potensi), dan **aksen kebersamaan** (`#C8FF4D`).
+
+---
+
 ## Fitur Utama
 
 ### 1. Aplikasi Pelajar (`mobile/`)
